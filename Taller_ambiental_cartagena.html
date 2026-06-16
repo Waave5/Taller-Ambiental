@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <meta name="theme-color" content="#1B4332">
+  <title>Taller Ambiental – Cartagena y Bolívar</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      color: #1a1a1a;
+      background: #f0f4f0;
+      padding: 0;
+    }
+
+    .wrap {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 16px 16px 60px;
+    }
+
+    /* BARRA DE PROGRESO */
+    .progress-wrap { margin-bottom: 18px; }
+    .progress-label { font-size: 13px; color: #555; margin-bottom: 6px; }
+    .progress-bar-bg { background: #ccc; border-radius: 4px; height: 7px; }
+    .progress-bar-fill { background: #40916C; border-radius: 4px; height: 7px; transition: width 0.3s; }
+
+    /* PASOS */
+    .step { display: none; }
+    .step.visible { display: block; }
+
+    /* HERO */
+    .hero {
+      background: #1B4332;
+      color: #D8F3DC;
+      padding: 22px 18px 18px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+    .hero-tag { font-size: 12px; color: #74C69D; margin-bottom: 8px; letter-spacing: .05em; }
+    .hero-title { font-size: 21px; font-weight: bold; line-height: 1.3; margin-bottom: 8px; }
+    .hero-sub { font-size: 14px; color: #95D5B2; line-height: 1.6; }
+
+    /* TARJETAS */
+    .card {
+      background: #fff;
+      border: 1px solid #d0d0d0;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+    .card-title { font-size: 15px; font-weight: bold; color: #1a1a1a; margin-bottom: 6px; }
+    .card-body { font-size: 14px; color: #444; line-height: 1.6; }
+
+    /* CAJA DE INFO */
+    .info-box {
+      background: #EAF3DE;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .info-box-icon { font-size: 20px; flex-shrink: 0; line-height: 1.2; }
+    .info-box-text { font-size: 14px; color: #27500A; line-height: 1.6; }
+
+    /* ETIQUETA DE PASO Y PREGUNTA */
+    .q-step { font-size: 13px; color: #666; margin-bottom: 8px; }
+    .q-text { font-size: 17px; font-weight: bold; color: #1a1a1a; margin-bottom: 16px; line-height: 1.4; }
+    .q-text-small { font-size: 16px; font-weight: bold; color: #1a1a1a; margin-bottom: 14px; margin-top: 22px; line-height: 1.4; }
+
+    /* BOTONES DE OPCIÓN */
+    .opt {
+      width: 100%;
+      text-align: left;
+      padding: 15px 16px;
+      margin-bottom: 10px;
+      border: 2px solid #ccc;
+      border-radius: 12px;
+      background: #fff;
+      font-size: 15px;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #1a1a1a;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      -webkit-appearance: none;
+      appearance: none;
+      touch-action: manipulation;
+    }
+    .opt:active { background: #f0f0f0; }
+    .opt.sel { border-color: #40916C; background: #EAF3DE; color: #1B4332; }
+    .opt-icon { font-size: 22px; flex-shrink: 0; width: 28px; text-align: center; }
+    .opt-main { font-size: 15px; line-height: 1.3; }
+    .opt-sub { font-size: 12px; color: #666; margin-top: 3px; }
+    .opt.sel .opt-sub { color: #2D6A4F; }
+
+    /* LISTA DE CHEQUEO */
+    .check-list {
+      background: #fff;
+      border: 1px solid #d0d0d0;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 15px 16px;
+      border-bottom: 1px solid #eee;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: rgba(64,145,108,.1);
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-item:active { background: #f5f5f5; }
+    .chk {
+      width: 28px;
+      height: 28px;
+      border: 2px solid #aaa;
+      border-radius: 7px;
+      flex-shrink: 0;
+      margin-top: 0px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      font-weight: bold;
+      color: #fff;
+      background: #fff;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .chk.on { background: #40916C; border-color: #40916C; }
+    .check-txt { font-size: 15px; color: #1a1a1a; line-height: 1.4; }
+    .check-sub { font-size: 12px; color: #666; margin-top: 3px; }
+
+    /* NAVEGACIÓN */
+    .nav { display: flex; gap: 10px; margin-top: 22px; }
+    .btn-back {
+      flex: 1;
+      padding: 15px;
+      border: 2px solid #aaa;
+      border-radius: 12px;
+      background: #fff;
+      font-size: 15px;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #555;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .btn-next {
+      flex: 2;
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      background: #40916C;
+      font-size: 15px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: bold;
+      color: #fff;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .btn-next:disabled { background: #bbb; color: #fff; cursor: default; }
+    .btn-full {
+      display: block;
+      width: 100%;
+      padding: 17px;
+      border: none;
+      border-radius: 12px;
+      background: #1B4332;
+      font-size: 16px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: bold;
+      color: #D8F3DC;
+      cursor: pointer;
+      margin-top: 8px;
+      touch-action: manipulation;
+    }
+    .btn-outline {
+      display: block;
+      width: 100%;
+      padding: 15px;
+      border: 2px solid #aaa;
+      border-radius: 12px;
+      background: #fff;
+      font-size: 15px;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #555;
+      cursor: pointer;
+      margin-top: 10px;
+      touch-action: manipulation;
+    }
+
+    /* RESULTADOS */
+    .res-header {
+      background: #1B4332;
+      border-radius: 14px;
+      padding: 22px 18px;
+      margin-bottom: 16px;
+      text-align: center;
+      color: #D8F3DC;
+    }
+    .res-emoji { font-size: 48px; margin-bottom: 10px; }
+    .res-title { font-size: 19px; font-weight: bold; line-height: 1.3; margin-bottom: 8px; }
+    .res-sub { font-size: 14px; color: #95D5B2; line-height: 1.5; }
+
+    .impact {
+      border-radius: 12px;
+      padding: 15px 16px;
+      margin-bottom: 10px;
+      border: 2px solid;
+    }
+    .imp-alto { background: #FCEBEB; border-color: #E24B4A; }
+    .imp-alto .imp-badge { color: #A32D2D; font-size: 12px; font-weight: bold; margin-bottom: 4px; }
+    .imp-alto .imp-name { color: #501313; font-size: 15px; font-weight: bold; margin-bottom: 5px; }
+    .imp-alto .imp-why { color: #791F1F; font-size: 13px; line-height: 1.6; }
+    .imp-med { background: #FAEEDA; border-color: #EF9F27; }
+    .imp-med .imp-badge { color: #854F0B; font-size: 12px; font-weight: bold; margin-bottom: 4px; }
+    .imp-med .imp-name { color: #412402; font-size: 15px; font-weight: bold; margin-bottom: 5px; }
+    .imp-med .imp-why { color: #633806; font-size: 13px; line-height: 1.6; }
+    .imp-bajo { background: #EAF3DE; border-color: #639922; }
+    .imp-bajo .imp-badge { color: #3B6D11; font-size: 12px; font-weight: bold; margin-bottom: 4px; }
+    .imp-bajo .imp-name { color: #173404; font-size: 15px; font-weight: bold; margin-bottom: 5px; }
+    .imp-bajo .imp-why { color: #27500A; font-size: 13px; line-height: 1.6; }
+
+    .sec-label { font-size: 14px; color: #555; margin-bottom: 10px; margin-top: 4px; }
+
+    .action-card {
+      background: #fff;
+      border: 1px solid #d0d0d0;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+    .action-title { font-size: 15px; font-weight: bold; color: #1a1a1a; margin-bottom: 14px; }
+    .action-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 10px 0;
+      border-bottom: 1px solid #eee;
+    }
+    .action-item:last-child { border-bottom: none; }
+    .action-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #40916C;
+      color: #fff;
+      font-size: 13px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .action-txt { font-size: 14px; color: #1a1a1a; line-height: 1.6; }
+
+    /* CONTACTO */
+    .contact-card {
+      background: #fff;
+      border: 1px solid #d0d0d0;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+    .contact-title { font-size: 15px; font-weight: bold; color: #1a1a1a; margin-bottom: 12px; }
+    .contact-item { font-size: 14px; color: #1a1a1a; margin-bottom: 8px; line-height: 1.5; }
+    .contact-item a { color: #1B4332; font-weight: bold; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- BARRA DE PROGRESO -->
+  <div class="progress-wrap">
+    <div class="progress-label" id="progLabel">Inicio</div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progFill" style="width:0%"></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       PASO 0: BIENVENIDA
+  ══════════════════════════════════════════ -->
+  <div class="step visible" id="step0">
+    <div class="hero">
+      <div class="hero-tag">TALLER AMBIENTAL · CARTAGENA Y BOLÍVAR</div>
+      <div class="hero-title">¿Qué impactos tiene mi negocio en el medio ambiente?</div>
+      <div class="hero-sub">Un taller sencillo para identificar lo que tu empresa hace al planeta y qué puedes mejorar.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">⏱ ¿Cuánto dura?</div>
+      <div class="card-body">Aproximadamente 15 minutos. Solo necesitas tu celular y responder con honestidad.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">📋 ¿Qué vas a hacer?</div>
+      <div class="card-body">Responder preguntas sencillas sobre tu negocio para descubrir cuáles son tus impactos ambientales más importantes. Al final recibirás tus resultados y recomendaciones personalizadas.</div>
+    </div>
+    <div class="info-box">
+      <div class="info-box-icon">💡</div>
+      <div class="info-box-text">No hay respuestas malas ni buenas. Responde con la verdad para que los resultados te sirvan de verdad.</div>
+    </div>
+    <button class="btn-full" onclick="ir(1)">Empezar el taller →</button>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       PASO 1: TIPO DE NEGOCIO
+  ══════════════════════════════════════════ -->
+  <div class="step" id="step1">
+    <div class="q-step">Paso 1 de 6 · Tu negocio</div>
+    <div class="q-text">¿A qué se dedica principalmente tu negocio?</div>
+    <div class="info-box">
+      <div class="info-box-icon">ℹ️</div>
+      <div class="info-box-text">Toca la opción que más se parezca a lo que haces. Si tienes varias actividades, elige la principal.</div>
+    </div>
+    <button class="opt" data-k="negocio" data-v="agroindustria" onclick="elegir(this)"><span class="opt-icon">🌾</span><span class="opt-main">Agroindustria</span></button>
+    <button class="opt" data-k="negocio" data-v="artesanias" onclick="elegir(this)"><span class="opt-icon">🎨</span><span class="opt-main">Artesanías</span></button>
+    <button class="opt" data-k="negocio" data-v="comercio" onclick="elegir(this)"><span class="opt-icon">🛍️</span><span class="opt-main">Comercio</span></button>
+    <button class="opt" data-k="negocio" data-v="textiles" onclick="elegir(this)"><span class="opt-icon">🧵</span><span class="opt-main">Diseño y confección de textiles</span></button>
+    <button class="opt" data-k="negocio" data-v="hoteleria" onclick="elegir(this)"><span class="opt-icon">🏨</span><span class="opt-main">Hotelería</span></button>
+    <button class="opt" data-k="negocio" data-v="joyeria" onclick="elegir(this)"><span class="opt-icon">💍</span><span class="opt-main">Joyería</span></button>
+    <button class="opt" data-k="negocio" data-v="manufactura" onclick="elegir(this)"><span class="opt-icon">🏭</span><span class="opt-main">Manufactura</span></button>
+    <button class="opt" data-k="negocio" data-v="peluqueria" onclick="elegir(this)"><span class="opt-icon">✂️</span><span class="opt-main">Peluquería</span></button>
+    <button class="opt" data-k="negocio" data-v="alimentos" onclick="elegir(this)"><span class="opt-icon">🍞</span><span class="opt-main">Producción de alimentos</span></button>
+    <button class="opt" data-k="negocio" data-v="restaurante" onclick="elegir(this)"><span class="opt-icon">🍽️</span><span class="opt-main">Restaurante</span></button>
+    <button class="opt" data-k="negocio" data-v="turismo" onclick="elegir(this)"><span class="opt-icon">⛵</span><span class="opt-main">Turismo</span></button>
+    <button class="opt" data-k="negocio" data-v="otro" onclick="elegir(this)"><span class="opt-icon">•••</span><span class="opt-main">Otro</span></button>
+    <div class="nav">
+      <button class="btn-back" onclick="ir(0)">← Atrás</button>
+      <button class="btn-next" id="n1" disabled onclick="ir(2)">Continuar →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       PASO 2: AGUA
+  ══════════════════════════════════════════ -->
+  <div class="step" id="step2">
+    <div class="q-step">Paso 2 de 6 · Uso del agua</div>
+    <div class="q-text">¿Cuánta agua usa tu negocio cada día?</div>
+    <div class="info-box">
+      <div class="info-box-icon">💧</div>
+      <div class="info-box-text">Piensa en el agua para lavar, preparar alimentos, limpiar el local o atender clientes.</div>
+    </div>
+    <button class="opt" data-k="agua" data-v="poca" onclick="elegir(this)">
+      <span class="opt-icon">🔹</span>
+      <span class="opt-main">Poca agua<div class="opt-sub">Solo lo básico para el baño y limpiar un poco</div></span>
+    </button>
+    <button class="opt" data-k="agua" data-v="media" onclick="elegir(this)">
+      <span class="opt-icon">🔷</span>
+      <span class="opt-main">Agua moderada<div class="opt-sub">Lavo cosas, preparo alimentos o atiendo clientes</div></span>
+    </button>
+    <button class="opt" data-k="agua" data-v="mucha" onclick="elegir(this)">
+      <span class="opt-icon">🌊</span>
+      <span class="opt-main">Mucha agua<div class="opt-sub">Procesos que necesitan bastante agua todo el día</div></span>
+    </button>
+
+    <div class="q-text-small">¿A dónde van las aguas sucias de tu negocio?</div>
+    <button class="opt" data-k="aguas_sucias" data-v="alcantarillado" onclick="elegir(this)">
+      <span class="opt-icon">🔽</span><span class="opt-main">Van al alcantarillado</span>
+    </button>
+    <button class="opt" data-k="aguas_sucias" data-v="arroyo_bahia" onclick="elegir(this)">
+      <span class="opt-icon">🌀</span><span class="opt-main">Van a un arroyo, zanja o a la bahía</span>
+    </button>
+    <button class="opt" data-k="aguas_sucias" data-v="nolose" onclick="elegir(this)">
+      <span class="opt-icon">❓</span><span class="opt-main">No sé a dónde van</span>
+    </button>
+    <div class="nav">
+      <button class="btn-back" onclick="ir(1)">← Atrás</button>
+      <button class="btn-next" id="n2" disabled onclick="ir(3)">Continuar →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       PASO 3: RESIDUOS
+  ══════════════════════════════════════════ -->
+  <div class="step" id="step3">
+    <div class="q-step">Paso 3 de 6 · Residuos</div>
+    <div class="q-text">¿Qué residuos produce tu negocio?</div>
+    <div class="info-box">
+      <div class="info-box-icon">♻️</div>
+      <div class="info-box-text">Puedes tocar varias opciones. Piensa en lo que debes sacar al final del día.</div>
+    </div>
+    <div class="check-list">
+      <div class="check-item" onclick="marcar('r1')">
+        <div class="chk" id="r1"></div>
+        <div><div class="check-txt">Comida y restos de alimentos</div><div class="check-sub">cáscaras, sobras, aceites usados</div></div>
+      </div>
+      <div class="check-item" onclick="marcar('r2')">
+        <div class="chk" id="r2"></div>
+        <div><div class="check-txt">Plásticos de un solo uso</div><div class="check-sub">bolsas, vasos, pitillos, empaques</div></div>
+      </div>
+      <div class="check-item" onclick="marcar('r3')">
+        <div class="chk" id="r3"></div>
+        <div><div class="check-txt">Cartón y papel</div><div class="check-sub">cajas, facturas, empaques</div></div>
+      </div>
+      <div class="check-item" onclick="marcar('r4')">
+        <div class="chk" id="r4"></div>
+        <div><div class="check-txt">Residuos peligrosos</div><div class="check-sub">pinturas, aceites, pilas, productos químicos</div></div>
+      </div>
+      <div class="check-item" onclick="marcar('r5')">
+        <div class="chk" id="r5"></div>
+        <div><div class="check-txt">Escombros o materiales de construcción</div></div>
+      </div>
+      <div class="check-item" onclick="marcar('r6')">
+        <div class="chk" id="r6"></div>
+        <div><div class="check-txt">Aparatos eléctricos dañados</div><div class="check-sub">celulares, electrodomésticos, cables</div></div>
+      </div>
+    </div>
+
+    <div class="q-text-small">¿Cómo manejas los residuos de tu negocio?</div>
+    <button class="opt" data-k="residuos_manejo" data-v="clasifica" onclick="elegir(this)">
+      <span class="opt-icon">♻️</span>
+      <span class="opt-main">Los clasifico<div class="opt-sub">orgánicos, reciclables y peligrosos por separado</div></span>
+    </button>
+    <button class="opt" data-k="residuos_manejo" data-v="todo_junto" onclick="elegir(this)">
+      <span class="opt-icon">🗑️</span><span class="opt-main">Todo va en una sola bolsa</span>
+    </button>
+    <button class="opt" data-k="residuos_manejo" data-v="quema_bota" onclick="elegir(this)">
+      <span class="opt-icon">🔥</span><span class="opt-main">A veces los quemo o los arrojo en la calle o en el arroyo</span>
+    </button>
+    <div class="nav">
+      <button class="btn-back" onclick="ir(2)">← Atrás</button>
+      <button class="btn-next" id="n3" disabled onclick="ir(4)">Continuar →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       PASO 4: ENERGÍA Y AIRE
+  ══════════════════════════════════════════ -->
+  <div class="step" id="step4">
+    <div class="q-step">Paso 4 de 6 · Energía y aire</div>
+    <div class="q-text">¿Cuánta energía eléctrica usa tu negocio?</div>
+    <button class="opt" data-k="energia" data-v="baja" onclick="elegir(this)">
+      <span class="opt-icon">🔌</span>
+      <span class="opt-main">Poca<div class="opt-sub">Solo un ventilador, luz y cargar el celular</div></span>
+    </button>
+    <button class="opt" data-k="energia" data-v="media" onclick="elegir(this)">
+      <span class="opt-icon">⚡</span>
+      <span class="opt-main">Moderada<div class="opt-sub">Equipos de cocina, nevera o aires acondicionados</div></span>
+    </button>
+    <button class="opt" data-k="energia" data-v="alta" onclick="elegir(this)">
+      <span class="opt-icon">⚡⚡</span>
+      <span class="opt-main">Alta<div class="opt-sub">Muchas máquinas o equipos encendidos todo el día</div></span>
+    </button>
+
+    <div class="q-text-small">¿Tu negocio genera humo, olores fuertes o ruido?</div>
+    <button class="opt" data-k="emisiones" data-v="no" onclick="elegir(this)">
+      <span class="opt-icon">✅</span><span class="opt-main">No, casi nada</span>
+    </button>
+    <button class="opt" data-k="emisiones" data-v="olores" onclick="elegir(this)">
+      <span class="opt-icon">💨</span>
+      <span class="opt-main">Sí, genera olores o vapores<div class="opt-sub">por cocina o productos químicos</div></span>
+    </button>
+    <button class="opt" data-k="emisiones" data-v="humo_ruido" onclick="elegir(this)">
+      <span class="opt-icon">🏭</span><span class="opt-main">Sí, genera humo, ruido fuerte o ambos</span>
+    </button>
+    <div class="nav">
+      <button class="btn-back" onclick="ir(3)">← Atrás</button>
+      <button class="btn-next" id="n4" disabled onclick="ir(5)">Continuar →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       PASO 5: ENTORNO
+  ══════════════════════════════════════════ -->
+  <div class="step" id="step5">
+    <div class="q-step">Paso 5 de 6 · Tu entorno</div>
+    <div class="q-text">¿Tu negocio está cerca de alguno de estos lugares?</div>
+    <div class="info-box">
+      <div class="info-box-icon">📍</div>
+      <div class="info-box-text">Puedes tocar varios. Estos lugares son más sensibles al impacto ambiental y requieren mayor cuidado.</div>
+    </div>
+    <div class="check-list">
+      <div class="check-item" onclick="marcar('e1')">
+        <div class="chk" id="e1"></div>
+        <div class="check-txt">Cerca de la playa, bahía o mar</div>
+      </div>
+      <div class="check-item" onclick="marcar('e2')">
+        <div class="chk" id="e2"></div>
+        <div class="check-txt">Cerca de un arroyo, caño o laguna</div>
+      </div>
+      <div class="check-item" onclick="marcar('e3')">
+        <div class="chk" id="e3"></div>
+        <div class="check-txt">En zona de manglares o vegetación natural</div>
+      </div>
+      <div class="check-item" onclick="marcar('e4')">
+        <div class="chk" id="e4"></div>
+        <div class="check-txt">En el Centro Histórico (zona patrimonial)</div>
+      </div>
+      <div class="check-item" onclick="marcar('e5')">
+        <div class="chk" id="e5"></div>
+        <div class="check-txt">Ninguno de los anteriores</div>
+      </div>
+    </div>
+    <div class="nav">
+      <button class="btn-back" onclick="ir(4)">← Atrás</button>
+      <button class="btn-next" id="n5" onclick="ir(6)">Continuar →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       PASO 6: PERMISOS
+  ══════════════════════════════════════════ -->
+  <div class="step" id="step6">
+    <div class="q-step">Paso 6 de 6 · Permisos ambientales</div>
+    <div class="q-text">¿Tu empresa cuenta con permisos ambientales?</div>
+    <div class="info-box">
+      <div class="info-box-icon">⚖️</div>
+      <div class="info-box-text">Los permisos los otorga la <strong>EPA Cartagena</strong> si tu negocio está en la ciudad de Cartagena, o <strong>CARDIQUE</strong> si está en otro municipio de Bolívar. Son obligatorios según la Ley 99 de 1993.</div>
+    </div>
+    <button class="opt" data-k="permisos" data-v="si" onclick="elegir(this)">
+      <span class="opt-icon">✅</span><span class="opt-main">Sí, tengo mis permisos ambientales al día</span>
+    </button>
+    <button class="opt" data-k="permisos" data-v="no" onclick="elegir(this)">
+      <span class="opt-icon">❌</span><span class="opt-main">No tengo permisos ambientales</span>
+    </button>
+    <button class="opt" data-k="permisos" data-v="nosabe" onclick="elegir(this)">
+      <span class="opt-icon">🤔</span><span class="opt-main">No sé si debo tramitar permisos</span>
+    </button>
+    <div class="nav">
+      <button class="btn-back" onclick="ir(5)">← Atrás</button>
+      <button class="btn-next" id="n6" disabled onclick="verResultados()">Ver mis resultados →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       PASO 7: RESULTADOS
+  ══════════════════════════════════════════ -->
+  <div class="step" id="step7">
+    <div id="resArea"></div>
+  </div>
+
+</div>
+
+<script>
+  var S = {};
+  var C = {};
+
+  function ir(n) {
+    var pasos = document.querySelectorAll('.step');
+    for (var i = 0; i < pasos.length; i++) {
+      pasos[i].classList.remove('visible');
+    }
+    document.getElementById('step' + n).classList.add('visible');
+    var pct = Math.round((n / 7) * 100);
+    document.getElementById('progFill').style.width = pct + '%';
+    var etiquetas = ['Inicio', 'Paso 1 de 6', 'Paso 2 de 6', 'Paso 3 de 6', 'Paso 4 de 6', 'Paso 5 de 6', 'Paso 6 de 6', 'Resultados'];
+    document.getElementById('progLabel').textContent = etiquetas[n] || '';
+    window.scrollTo(0, 0);
+  }
+
+  function elegir(btn) {
+    var k = btn.getAttribute('data-k');
+    var v = btn.getAttribute('data-v');
+    var grupo = document.querySelectorAll('.opt[data-k="' + k + '"]');
+    for (var i = 0; i < grupo.length; i++) {
+      grupo[i].classList.remove('sel');
+    }
+    btn.classList.add('sel');
+    S[k] = v;
+    activarBotones();
+  }
+
+  function marcar(id) {
+    var box = document.getElementById(id);
+    var activo = box.classList.toggle('on');
+    C[id] = activo;
+    box.textContent = activo ? '✓' : '';
+  }
+
+  function activarBotones() {
+    var n1 = document.getElementById('n1');
+    if (n1) n1.disabled = !S.negocio;
+    var n2 = document.getElementById('n2');
+    if (n2) n2.disabled = !(S.agua && S.aguas_sucias);
+    var n3 = document.getElementById('n3');
+    if (n3) n3.disabled = !S.residuos_manejo;
+    var n4 = document.getElementById('n4');
+    if (n4) n4.disabled = !(S.energia && S.emisiones);
+    var n6 = document.getElementById('n6');
+    if (n6) n6.disabled = !S.permisos;
+  }
+
+  function nivel(score) {
+    if (score >= 3) return 'alto';
+    if (score >= 1) return 'med';
+    return 'bajo';
+  }
+
+  function tarjetaImpacto(lev, nombre, razon) {
+    var cls = { alto: 'imp-alto', med: 'imp-med', bajo: 'imp-bajo' };
+    var badge = { alto: '⚠️ IMPACTO ALTO', med: '🔍 IMPACTO MEDIO', bajo: '✅ IMPACTO BAJO' };
+    return '<div class="impact ' + cls[lev] + '">'
+      + '<div class="imp-badge">' + badge[lev] + '</div>'
+      + '<div class="imp-name">' + nombre + '</div>'
+      + '<div class="imp-why">' + razon + '</div>'
+      + '</div>';
+  }
+
+  function verResultados() {
+    ir(7);
+
+    // AGUA
+    var wScore = 0;
+    if (S.agua === 'mucha') wScore += 2;
+    else if (S.agua === 'media') wScore += 1;
+    if (S.aguas_sucias === 'arroyo_bahia') wScore += 3;
+    else if (S.aguas_sucias === 'nolose') wScore += 2;
+    var wLev = nivel(wScore);
+    var wRazon = S.aguas_sucias === 'arroyo_bahia'
+      ? 'Estás vertiendo aguas sucias directamente a un arroyo o a la bahía. Esto contamina el agua que todos usamos y puede generar sanciones legales.'
+      : S.aguas_sucias === 'nolose'
+      ? 'No sabes a dónde van tus aguas sucias. Es importante averiguarlo con la EPA Cartagena o CARDIQUE.'
+      : S.agua === 'mucha'
+      ? 'Usas mucha agua. Reducir el consumo te ahorra dinero y cuida el planeta.'
+      : 'Tu impacto en el agua es bajo. ¡Bien!';
+
+    // RESIDUOS
+    var rScore = 0;
+    if (S.residuos_manejo === 'quema_bota') rScore += 3;
+    else if (S.residuos_manejo === 'todo_junto') rScore += 1;
+    if (C.r4) rScore += 2;
+    if (C.r2) rScore += 1;
+    var rLev = nivel(rScore);
+    var rRazon = S.residuos_manejo === 'quema_bota'
+      ? 'Quemar o arrojar residuos en la calle o en el arroyo contamina el aire y el agua. El Comparendo Ambiental (Ley 1259/2008) puede generar multas.'
+      : C.r4
+      ? 'Produces residuos peligrosos (aceites, químicos, pilas). Por ley requieren manejo especial y deben entregarse a gestores autorizados.'
+      : S.residuos_manejo === 'todo_junto'
+      ? 'Mezclas todos los residuos en una sola bolsa. Separándolos puedes reciclar y reducir costos.'
+      : 'Manejas bien tus residuos. ¡Sigue así!';
+
+    // ENERGÍA
+    var eScore = 0;
+    if (S.energia === 'alta') eScore += 2;
+    else if (S.energia === 'media') eScore += 1;
+    if (S.emisiones === 'humo_ruido') eScore += 3;
+    else if (S.emisiones === 'olores') eScore += 1;
+    var eLev = nivel(eScore);
+    var eRazon = S.emisiones === 'humo_ruido'
+      ? 'Tu negocio genera humo o ruido fuerte. Esto afecta la salud de vecinos y clientes y puede requerir permisos especiales de la autoridad ambiental.'
+      : S.energia === 'alta'
+      ? 'Consumes mucha energía. Apagar equipos cuando no los usas puede reducir considerablemente tu factura eléctrica.'
+      : 'Tu impacto en energía y calidad del aire es bajo.';
+
+    // ENTORNO Y PERMISOS
+    var pScore = 0;
+    var cercaAgua = C.e1 || C.e2 || C.e3;
+    if (cercaAgua) pScore += 2;
+    if (S.permisos === 'no') pScore += 3;
+    else if (S.permisos === 'nosabe') pScore += 2;
+    var pLev = nivel(pScore);
+    var autoridadNombre = 'la EPA Cartagena (ciudad de Cartagena) o CARDIQUE (resto de Bolívar)';
+    var pRazon = (cercaAgua && S.permisos === 'no')
+      ? 'Estás cerca de un cuerpo de agua Y no tienes permisos ambientales. Debes regularizarte urgentemente con ' + autoridadNombre + '.'
+      : S.permisos === 'no'
+      ? 'No tienes permisos ambientales. La Ley 99/1993 puede sancionarte. Contacta ' + autoridadNombre + ' cuanto antes.'
+      : S.permisos === 'nosabe'
+      ? 'No sabes si necesitas permisos. Consulta con ' + autoridadNombre + ' para evitar sanciones. La mayoría de negocios deben tenerlos.'
+      : cercaAgua
+      ? 'Tu negocio está cerca de agua, manglar o playa. Verifica que tus permisos cubran esta ubicación especial.'
+      : 'Tienes tus permisos al día y estás en zona de bajo riesgo ambiental. ¡Excelente!';
+
+    var impactos = [
+      { lev: wLev, nombre: 'Agua y vertimientos', razon: wRazon },
+      { lev: rLev, nombre: 'Residuos sólidos', razon: rRazon },
+      { lev: eLev, nombre: 'Energía y emisiones al aire', razon: eRazon },
+      { lev: pLev, nombre: 'Entorno y permisos ambientales', razon: pRazon }
+    ];
+
+    var altos = impactos.filter(function(i) { return i.lev === 'alto'; }).length;
+    var medios = impactos.filter(function(i) { return i.lev === 'med'; }).length;
+
+    var emoji = altos > 1 ? '⚠️' : (altos === 1 || medios > 1) ? '🔍' : '✅';
+    var titulo = altos > 1
+      ? 'Tu negocio tiene impactos ambientales importantes'
+      : (altos === 1 || medios > 1)
+      ? 'Hay cosas que puedes mejorar'
+      : '¡Buen trabajo! Impacto ambiental bajo';
+    var subtitulo = altos > 1
+      ? 'Encontramos ' + altos + ' impactos de nivel ALTO. Actuar ahora evita multas y beneficia tu negocio.'
+      : (altos === 1 || medios > 1)
+      ? 'Con pequeños cambios puedes reducir bastante tu huella ambiental.'
+      : 'Tu negocio tiene pocos impactos ambientales. ¡Sigue así y sigue mejorando!';
+
+    var htmlImpactos = '';
+    for (var j = 0; j < impactos.length; j++) {
+      htmlImpactos += tarjetaImpacto(impactos[j].lev, impactos[j].nombre, impactos[j].razon);
+    }
+
+    var acciones = [];
+    if (S.aguas_sucias === 'arroyo_bahia') acciones.push('Conectar las aguas sucias al alcantarillado del Distrito. No verterlas a arroyos o a la bahía.');
+    if (S.residuos_manejo === 'quema_bota') acciones.push('Dejar de quemar o arrojar residuos en espacios públicos. El Comparendo Ambiental genera multas.');
+    if (C.r4) acciones.push('Almacenar residuos peligrosos (aceites, pilas, químicos) en recipientes cerrados y entregarlos a un gestor autorizado.');
+    if (S.permisos === 'no' || S.permisos === 'nosabe') acciones.push('Contactar la EPA Cartagena o CARDIQUE para saber qué permisos necesita tu negocio.');
+    if (S.residuos_manejo !== 'clasifica') acciones.push('Separar los residuos en tres grupos: orgánicos (comida), reciclables (papel, plástico, vidrio) y peligrosos.');
+    if (S.energia === 'alta') acciones.push('Apagar equipos cuando no los uses y revisar cuáles consumen más energía de lo necesario.');
+    if (C.r2) acciones.push('Reducir los plásticos de un solo uso. Usar bolsas reutilizables, vasos lavables y pitillos de papel.');
+    if (!acciones.length) acciones.push('Mantener las buenas prácticas actuales e involucrar a tu equipo en el cuidado ambiental.');
+    acciones.push('Inscribirse en el programa de Gestión Ambiental Empresarial del Distrito de Cartagena.');
+
+    var htmlAcciones = '';
+    var maxAcc = Math.min(acciones.length, 5);
+    for (var k = 0; k < maxAcc; k++) {
+      htmlAcciones += '<div class="action-item"><div class="action-num">' + (k + 1) + '</div><div class="action-txt">' + acciones[k] + '</div></div>';
+    }
+
+    document.getElementById('resArea').innerHTML =
+      '<div class="res-header">'
+        + '<div class="res-emoji">' + emoji + '</div>'
+        + '<div class="res-title">' + titulo + '</div>'
+        + '<div class="res-sub">' + subtitulo + '</div>'
+      + '</div>'
+      + '<div class="sec-label">Tus impactos ambientales:</div>'
+      + htmlImpactos
+      + '<div class="action-card">'
+        + '<div class="action-title">📌 Acciones recomendadas para tu negocio</div>'
+        + htmlAcciones
+      + '</div>'
+      + '<div class="contact-card">'
+        + '<div class="contact-title">📞 Contactos de las autoridades ambientales</div>'
+        + '<div class="contact-item">🏛️ <strong>EPA Cartagena</strong> (ciudad de Cartagena)<br>Tel: <a href="tel:6056553000">(605) 655-3000</a></div>'
+        + '<div class="contact-item">🏛️ <strong>CARDIQUE</strong> (resto del departamento de Bolívar)<br>Tel: <a href="tel:6056933555">(605) 693-3555</a></div>'
+      + '</div>'
+      + '<button class="btn-outline" onclick="reiniciar()">Hacer el taller de nuevo</button>';
+  }
+
+  function reiniciar() {
+    S = {};
+    C = {};
+    var boxes = document.querySelectorAll('.chk');
+    for (var i = 0; i < boxes.length; i++) {
+      boxes[i].classList.remove('on');
+      boxes[i].textContent = '';
+    }
+    var opts = document.querySelectorAll('.opt');
+    for (var i = 0; i < opts.length; i++) {
+      opts[i].classList.remove('sel');
+    }
+    activarBotones();
+    ir(0);
+  }
+
+  activarBotones();
+</script>
+</body>
+</html>
